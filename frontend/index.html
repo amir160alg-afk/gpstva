@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск GPS трекера | TourVoice</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">TourVoice</a>
+        </nav>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="main-content">
+        <div class="tracker-container">
+            <!-- СЕКЦИЯ ВВОДА КОДА -->
+            <section class="input-section">
+                <h2 class="section-title">Поиск GPS трекера</h2>
+                <p class="section-subtitle">Введите 8-значный код устройства</p>
+                
+                <div class="pincode-container">
+                    <label class="pincode-label" for="pincode-inputs">Код трекера</label>
+                    <div class="pincode-inputs" id="pincode-inputs">
+                        <input type="text" class="pincode-input" maxlength="1" placeholder="0" data-index="0">
+                        <input type="text" class="pincode-input" maxlength="1" placeholder="X" data-index="1">
+                        <input type="text" class="pincode-input" maxlength="1" placeholder="0" data-index="2">
+                        <input type="text" class="pincode-input" maxlength="1" placeholder="X" data-index="3">
+                        <input type="text" class="pincode-input" maxlength="1" placeholder="X" data-index="4">
+                        <input type="text" class="pincode-input" maxlength="1" placeholder="0" data-index="5">
+                        <input type="text" class="pincode-input" maxlength="1" placeholder="X" data-index="6">
+                        <input type="text" class="pincode-input" maxlength="1" placeholder="0" data-index="7">
+                    </div>
+                    <input type="hidden" id="fullPincode">
+                </div>
+
+                <button class="btn btn-primary" id="submitBtn" disabled>
+                    <span>📍 Найти устройство</span>
+                </button>
+                
+                <a href="https://tourvoiceassistant.netlify.app/" class="btn btn-secondary">
+                    ← Вернуться на сайт
+                </a>
+            </section>
+
+            <!-- УЛУЧШЕННАЯ СЕКЦИЯ КАРТЫ -->
+            <section class="map-section">
+                <!-- Информационная панель -->
+                <div class="map-info-panel" id="mapInfoPanel">
+                    <div class="tracker-info">
+                        <div>
+                            <strong id="trackerIdDisplay">Трекер: ---</strong>
+                            <div class="tracker-status">
+                                <span class="status-dot active" id="statusDot"></span>
+                                <span id="statusText">Соединение активно</span>
+                            </div>
+                            <div class="last-update" id="lastUpdate">
+                                Последнее обновление: ---
+                            </div>
+                        </div>
+                    </div>
+                    <div class="map-controls">
+                        <button class="control-btn" id="zoomInBtn" title="Приблизить">
+                            +
+                        </button>
+                        <button class="control-btn" id="zoomOutBtn" title="Отдалить">
+                            -
+                        </button>
+                        <button class="control-btn" id="centerMapBtn" title="Центрировать">
+                            ⨁
+                        </button>
+                        <button class="control-btn" id="stopTrackingBtn" title="Остановить отслеживание">
+                            ⏹
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Яндекс.Карта -->
+                <div id="map"></div>
+                
+                <!-- Заглушка карты -->
+                <div class="map-placeholder" id="mapPlaceholder">
+                    <span style="font-size: 3.5rem;">🗺️</span>
+                    <h3>Карта местоположения</h3>
+                    <p>Введите код трекера для начала поиска</p>
+                </div>
+
+                <!-- Анимация поиска -->
+                <div class="signal-animation" id="signalAnimation">
+                    <span class="signal-icon">📡</span>
+                    <h3>Поиск устройства...</h3>
+                    <div class="signal-dots">
+                        <div class="signal-dot"></div>
+                        <div class="signal-dot"></div>
+                        <div class="signal-dot"></div>
+                    </div>
+                    <div class="countdown" id="countdown">3</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ТОСТ УВЕДОМЛЕНИЙ -->
+    <div class="toast" id="toast"></div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: УСПЕХ -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">✅</div>
+            <h2>Связь установлена!</h2>
+            <button class="btn btn-primary" id="closeSuccessModal">
+                Понятно
+            </button>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ОШИБКА -->
+    <div class="modal" id="errorModal">
+        <div class="modal-content">
+            <div class="modal-icon">❌</div>
+            <h2 style="color: var(--error);">Устройство не найдено</h2>
+            <p>Трекер с таким ID не зарегистрирован в системе. Пожалуйста, проверьте код и попробуйте снова.</p>
+            <button class="btn btn-primary" id="closeErrorModal" style="background: var(--error);">
+                Попробовать снова
+            </button>
+        </div>
+    </div>
+
+    <!-- ПОДКЛЮЧЕНИЕ БИБЛИОТЕК -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=ВАШ_ПУБЛИЧНЫЙ_КЛЮЧ_ЯНДЕКС_КАРТ&lang=ru_RU"></script>
+    <script src="script.js"></script>
+</body>
+</html>

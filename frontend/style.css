@@ -1,0 +1,540 @@
+/* ===== CSS ПЕРЕМЕННЫЕ ===== */
+:root {
+    --primary-color: #40e0d0;
+    --primary-dark: #20b2aa;
+    --primary-light: #afeeee;
+    --white: #ffffff;
+    --gray-light: #f8f9fa;
+    --gray: #6c757d;
+    --gray-dark: #2c3e50;
+    --success: #28a745;
+    --error: #ff4d4d;
+    --shadow: 0 2px 30px rgba(0, 0, 0, 0.08);
+    --border-radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--gray-dark);
+    background: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== ШАПКА ===== */
+.header {
+    background: var(--white);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo::before {
+    content: "🏔️";
+}
+
+/* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+.main-content {
+    flex: 1;
+    margin-top: 70px;
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--white) 50%, var(--gray-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 15px;
+}
+
+.tracker-container {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: 0 15px 40px rgba(32, 178, 170, 0.15);
+    overflow: hidden;
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== СЕКЦИЯ ВВОДА ===== */
+.input-section {
+    padding: 40px 30px;
+    order: 2;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--primary-color);
+}
+
+.section-subtitle {
+    color: var(--gray);
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+/* ===== ВВОД ПИН-КОДА ===== */
+.pincode-container {
+    margin-bottom: 30px;
+}
+
+.pincode-label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: var(--gray-dark);
+}
+
+.pincode-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.pincode-input {
+    width: 48px;
+    height: 56px;
+    text-align: center;
+    border: 2px solid var(--primary-dark);
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    outline: none;
+    transition: var(--transition);
+    background: var(--white);
+}
+
+.pincode-input:focus {
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(64, 224, 208, 0.2);
+    border-color: var(--primary-color);
+}
+
+.pincode-input.invalid {
+    border-color: var(--error);
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+    padding: 16px 32px;
+    border-radius: 50px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: var(--white);
+    width: 100%;
+    box-shadow: 0 6px 18px rgba(64, 224, 208, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(64, 224, 208, 0.4);
+}
+
+.btn-primary:disabled {
+    background: var(--gray);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--primary-dark);
+    text-decoration: none;
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    color: var(--primary-color);
+}
+
+/* ===== УЛУЧШЕННАЯ СЕКЦИЯ КАРТЫ ===== */
+.map-section {
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%);
+    min-height: 400px;
+    order: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    display: none;
+    border-radius: var(--border-radius);
+}
+
+.map-placeholder,
+.signal-animation {
+    text-align: center;
+    padding: 30px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%);
+    color: var(--white);
+}
+
+.signal-animation {
+    display: none;
+}
+
+/* ===== ИНФОРМАЦИОННАЯ ПАНЕЛЬ НА КАРТЕ ===== */
+.map-info-panel {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 15px 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tracker-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tracker-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.status-dot.active {
+    background: var(--success);
+}
+
+.status-dot.inactive {
+    background: var(--error);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.last-update {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-top: 4px;
+}
+
+.map-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.control-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--white);
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.control-btn:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+/* ===== АНИМАЦИЯ СИГНАЛА ===== */
+.signal-icon {
+    font-size: 3.5rem;
+    animation: signalPulse 1.5s infinite;
+}
+
+@keyframes signalPulse {
+    0%, 100% { 
+        transform: scale(1); 
+        opacity: 1; 
+    }
+    50% { 
+        transform: scale(1.2); 
+        opacity: 0.6; 
+    }
+}
+
+.signal-dots {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.signal-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--white);
+    animation: dotWave 1.4s infinite;
+}
+
+.signal-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.signal-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes dotWave {
+    0%, 80%, 100% { 
+        transform: scale(0); 
+    }
+    40% { 
+        transform: scale(1); 
+    }
+}
+
+.countdown {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+/* ===== МОДАЛЬНЫЕ ОКНА ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.modal h2 {
+    margin-bottom: 15px;
+    color: var(--gray-dark);
+}
+
+.modal p {
+    color: var(--gray);
+    margin-bottom: 25px;
+}
+
+/* ===== ТОСТ УВЕДОМЛЕНИЙ ===== */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--white);
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast-icon {
+    font-size: 1.5rem;
+}
+
+.toast-success {
+    border-left: 4px solid var(--success);
+}
+
+.toast-error {
+    border-left: 4px solid var(--error);
+}
+
+.toast-info {
+    border-left: 4px solid var(--primary-color);
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (min-width: 769px) {
+    .tracker-container {
+        flex-direction: row;
+        min-height: 600px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .input-section,
+    .map-section {
+        order: initial;
+    }
+    
+    .input-section {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .map-info-panel {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .map-controls {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .pincode-input {
+        width: 42px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .modal-content {
+        padding: 30px 20px;
+    }
+}
+
+/* ===== УТИЛИТЫ ===== */
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: flex !important;
+}
